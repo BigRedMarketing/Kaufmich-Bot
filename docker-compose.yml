@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  kaufmich-bot:
+    image: ghcr.io/puppeteer/puppeteer:22.13.1
+    container_name: kaufmich-bot
+    user: "0:0"
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/data
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PUPPETEER_CACHE_DIR=/data/puppeteer
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome
+      - DEBUG_DIR=/data/debug
+    command: ["node", "index.js"]
+    ports:
+      - "3008:3000"
+    restart: unless-stopped
+    networks:
+      - default
+      - internal-app-network
+
+networks:
+  internal-app-network:
+    external: true
